@@ -7,6 +7,7 @@ Run these commands **on your MacBook, Linux computer or WSL terminal**, not insi
 Install Docker Desktop using its official installer or Homebrew, then launch Docker Desktop and allow the engine to start:
 
 ```bash
+# Install Docker Desktop using Homebrew; launch it afterwards.
 brew install --cask docker-desktop
 ```
 
@@ -19,8 +20,11 @@ Install Docker Desktop and enable WSL 2 when prompted. Use a Bash-compatible WSL
 The book provides the Ubuntu repository route. Verify that your Ubuntu release offers these packages; otherwise use the supported Docker Engine repository instructions for your distribution.
 
 ```bash
+# Refresh the Ubuntu package index.
 sudo apt update
+# Install the distribution Docker Engine and Compose plugin packages.
 sudo apt install -y docker.io docker-compose-v2
+# Start the Docker service now and enable it on future boots.
 sudo systemctl enable --now docker
 ```
 
@@ -29,7 +33,9 @@ sudo systemctl enable --now docker
 The book uses Moby and the distro-provided Compose package:
 
 ```bash
+# Install Fedora's Moby engine and Compose packages.
 sudo dnf install -y moby-engine docker-compose
+# Start the Docker service now and enable it on future boots.
 sudo systemctl enable --now docker
 ```
 
@@ -38,9 +44,13 @@ Alternatively, use Docker's official repository and Docker CE packages. **Do not
 ## Confirm the engine and Compose
 
 ```bash
+# Print the installed Docker CLI version.
 docker --version
+# Check connectivity to the Docker engine and display its configuration.
 docker info
+# Print the installed Compose plugin version.
 docker compose version
+# Run Docker's test image; --rm removes the completed container automatically.
 docker run --rm hello-world
 ```
 
@@ -50,7 +60,8 @@ Docker Desktop should show the engine running. On Linux, confirm the daemon is s
 
 - Git to clone the repository
 - `curl` to verify HTTP responses (or use a browser)
-- Node.js and npm **on your host** for the Node.js lock-file preparation steps in Chapters 3, 4 and 13
+- Node.js and npm **on your host** for Chapter 13's lock-file preparation (optional to regenerate the committed locks in Chapters 3 and 4)
+- Python 3 for the optional static repository checks
 - Docker Hub account and GitHub Actions only if you decide to publish an image in Chapter 12
 
 ## Safety before starting

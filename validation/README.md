@@ -6,12 +6,18 @@ Do not run it inside a container or AWS CloudShell.
 
 ## Install
 
+Complete the [setup guide](../docs/SETUP.md). The harness requires Docker, Compose, Bash, Python 3 and curl; host Node.js/npm is needed for Chapter 13. Run it from the repository root, and make sure its lab names and ports are available.
+
 The validation scripts are already part of this repository. From your local clone, run:
 
 ```bash
+# Change into the cloned repository root.
 cd docker-in-practice
+# Make the local validation shell scripts executable.
 chmod +x validation/*.sh
+# List the available validation chapters.
 ./validation/run-all.sh --list
+# Display recorded pass, fail or untested status for chapters.
 ./validation/run-all.sh --status
 ```
 
@@ -20,12 +26,14 @@ chmod +x validation/*.sh
 To run the Chapter 5 validation checks:
 
 ```bash
+# Run the automated checks for chapter 05.
 ./validation/run-all.sh --chapter 05
 ```
 
 When you are happy with Chapter 5, validate Chapters 6–9 automatically:
 
 ```bash
+# Run the specified chapter range (through the final chapter if --to is omitted).
 ./validation/run-all.sh --from 06 --to 09
 ```
 
@@ -33,6 +41,7 @@ For an end-to-end validation pass (includes downloading base images, database
 containers and running the final three-service stack):
 
 ```bash
+# Run the specified chapter range (through the final chapter if --to is omitted).
 ./validation/run-all.sh --from 01 --to 13
 ```
 
@@ -78,6 +87,7 @@ replace careful review of the book's explanations and expected results.
 - Change the port range if required:
 
   ```bash
+  # Use an alternative host-port base and run Chapters 5–9.
   VALIDATION_PORT_BASE=19100 ./validation/run-all.sh --from 05 --to 09
   ```
 
